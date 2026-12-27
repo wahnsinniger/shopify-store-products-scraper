@@ -1,0 +1,72 @@
+{
+  "title": "Shopify Store Products Scraper Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "Shopify Store URLs or Domains",
+      "type": "array",
+      "description": "List of public Shopify storefront URLs or domains (e.g. https://www.allbirds.com, kith.com).",
+      "editor": "stringList",
+      "prefill": [
+        "https://www.allbirds.com",
+        "https://kith.com"
+      ],
+      "default": [
+        "https://www.allbirds.com",
+        "https://kith.com"
+      ]
+    },
+    "collectionHandle": {
+      "title": "Optional Collection Handle",
+      "type": "string",
+      "description": "Optional Shopify collection handle (e.g. mens-shoes or new-arrivals) to scrape /collections/<handle>/products.json instead of the full catalog.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products Per Store",
+      "type": "integer",
+      "description": "Maximum number of matching products to return per storefront.",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 2500
+    },
+    "inStockOnly": {
+      "title": "In-Stock Products Only",
+      "type": "boolean",
+      "description": "Only return products that have at least one available variant.",
+      "default": false
+    },
+    "minDiscountPct": {
+      "title": "Minimum Discount (%)",
+      "type": "integer",
+      "description": "Filter products whose max compare-at discount percentage is at least this value (0 = all products).",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 99
+    },
+    "keywords": {
+      "title": "Keyword Filter (Optional)",
+      "type": "array",
+      "description": "Keep only products matching at least one keyword in title, vendor, product type, or tags.",
+      "editor": "stringList",
+      "default": []
+    },
+    "includeVariants": {
+      "title": "Include Full Variants Array",
+      "type": "boolean",
+      "description": "Attach normalized per-variant pricing, SKU, and availability details to each product record.",
+      "default": true
+    },
+    "timeoutMs": {
+      "title": "HTTP Timeout (ms)",
+      "type": "integer",
+      "description": "Per-request timeout in milliseconds.",
+      "default": 15000,
+      "minimum": 3000,
+      "maximum": 60000
+    }
+  },
+  "required": ["storeUrls"]
+}

@@ -1,0 +1,75 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "storeDomain": { "type": "string" },
+      "productId": { "type": "string" },
+      "handle": { "type": "string" },
+      "title": { "type": "string" },
+      "vendor": { "type": "string" },
+      "productType": { "type": "string" },
+      "tags": { "type": "array", "items": { "type": "string" } },
+      "minPrice": { "type": "number" },
+      "maxPrice": { "type": "number" },
+      "compareAtMinPrice": { "type": ["number", "null"] },
+      "discountPct": { "type": "integer" },
+      "inStock": { "type": "boolean" },
+      "inStockVariants": { "type": "integer" },
+      "totalVariants": { "type": "integer" },
+      "skus": { "type": "array", "items": { "type": "string" } },
+      "imageUrl": { "type": "string" },
+      "imagesCount": { "type": "integer" },
+      "productUrl": { "type": "string" },
+      "publishedAt": { "type": "string" },
+      "updatedAt": { "type": "string" },
+      "bodyText": { "type": "string" },
+      "variants": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": { "type": "string" },
+            "title": { "type": "string" },
+            "sku": { "type": "string" },
+            "price": { "type": "number" },
+            "compareAtPrice": { "type": ["number", "null"] },
+            "available": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Shopify Products Overview",
+      "transformation": {
+        "fields": [
+          "storeDomain",
+          "title",
+          "vendor",
+          "minPrice",
+          "discountPct",
+          "inStock",
+          "inStockVariants",
+          "totalVariants",
+          "productUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "storeDomain": { "label": "Store", "format": "text" },
+          "title": { "label": "Product", "format": "text" },
+          "vendor": { "label": "Vendor", "format": "text" },
+          "minPrice": { "label": "Min Price", "format": "number" },
+          "discountPct": { "label": "Discount %", "format": "number" },
+          "inStock": { "label": "In Stock", "format": "boolean" },
+          "inStockVariants": { "label": "Avail. Variants", "format": "number" },
+          "totalVariants": { "label": "Total Variants", "format": "number" },
+          "productUrl": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

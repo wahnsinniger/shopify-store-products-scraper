@@ -1,0 +1,12 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Shopify Store Products Scraper Key-Value Store",
+  "collections": {
+    "run_summary": {
+      "title": "Run Summary",
+      "description": "Per-store product counts, pricing stats, skipped/blocked stores, and Pay-Per-Event billing totals.",
+      "key": "RUN_SUMMARY",
+      "contentTypes": ["application/json"]
+    }
+  }
+}

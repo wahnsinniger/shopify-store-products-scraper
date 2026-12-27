@@ -1,0 +1,19 @@
+{
+  "name": "shopify-store-products-scraper",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Fast, zero-browser Shopify Store Products, Variants & Pricing Scraper API (Apify Actor + MCP server) with Pay-Per-Event billing.",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "mcp": "node src/mcp-server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.8.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
